@@ -416,7 +416,7 @@ def archive_screen():
                 e, d, _ = st.columns([1, 1, 5])
                 if e.button("Edit", key=f"edit_{memory['id']}"):
                     st.session_state.edit_memory = memory["id"]
-                    st.session_state.["show_add"] = False
+                    st.session_state["show_add"] = False
                     st.rerun()
                 if d.button("Delete", key=f"delete_{memory['id']}"):
                     st.session_state.confirm_delete = memory["id"]
