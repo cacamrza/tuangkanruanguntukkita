@@ -304,7 +304,10 @@ def login_screen():
 
 def add_or_edit_form(memories):
     editing = st.session_state.edit_memory
-    existing = next((m for m in memories if m["id"] == editing), None) if editing else None
+    existing = next(
+    (m for m in memories if str(m["id"]) == str(editing)),
+    None
+) if editing else None
     st.markdown("### Edit a memory" if existing else "### Save a new memory")
     with st.form("memory_form", clear_on_submit=True):
         default_date = date.fromisoformat(existing["memory_date"]) if existing and existing.get("memory_date") else date.today()
@@ -413,7 +416,7 @@ def archive_screen():
                 e, d, _ = st.columns([1, 1, 5])
                 if e.button("Edit", key=f"edit_{memory['id']}"):
                     st.session_state.edit_memory = memory["id"]
-                    st.session_state.show_add = False
+                    st.session_state.["show_add"] = False
                     st.rerun()
                 if d.button("Delete", key=f"delete_{memory['id']}"):
                     st.session_state.confirm_delete = memory["id"]
