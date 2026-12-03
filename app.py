@@ -415,6 +415,7 @@ def archive_screen():
                     st.markdown(f"✧ {memory['note']}")
                 e, d, _ = st.columns([1, 1, 5])
                 if e.button("Edit", key=f"edit_{memory['id']}"):
+                    st.write("Tombol Edit berhasil diklik")
                     st.session_state.edit_memory = memory["id"]
                     st.session_state["show_add"] = False
                     st.rerun()
